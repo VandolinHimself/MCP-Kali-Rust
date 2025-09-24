@@ -1,0 +1,244 @@
+{
+  "examples": {
+    "network_reconnaissance": {
+      "nmap_basic_scan": {
+        "tool": "nmap",
+        "description": "Basic TCP SYN scan of common ports",
+        "arguments": {
+          "target": "192.168.1.1",
+          "scan_type": "-sS",
+          "timing": "T3"
+        }
+      },
+      "nmap_service_detection": {
+        "tool": "nmap",
+        "description": "Service version detection scan",
+        "arguments": {
+          "target": "192.168.1.0/24",
+          "ports": "22,80,443,3389",
+          "service_detection": true,
+          "timing": "T4"
+        }
+      },
+      "masscan_fast_scan": {
+        "tool": "masscan",
+        "description": "High-speed port scan",
+        "arguments": {
+          "target": "10.0.0.0/8",
+          "ports": "80,443",
+          "rate": 10000
+        }
+      },
+      "whois_lookup": {
+        "tool": "whois",
+        "description": "WHOIS domain information",
+        "arguments": {
+          "target": "example.com"
+        }
+      },
+      "dns_enumeration": {
+        "tool": "dnsenum",
+        "description": "DNS enumeration with threading",
+        "arguments": {
+          "domain": "example.com",
+          "threads": 10,
+          "timeout": 15
+        }
+      }
+    },
+    "web_reconnaissance": {
+      "whatweb_fingerprint": {
+        "tool": "whatweb",
+        "description": "Web application fingerprinting",
+        "arguments": {
+          "url": "https://example.com",
+          "aggression": 3,
+          "verbose": true
+        }
+      },
+      "gobuster_directory": {
+        "tool": "gobuster",
+        "description": "Directory brute forcing",
+        "arguments": {
+          "url": "https://example.com",
+          "wordlist": "/usr/share/wordlists/dirb/common.txt",
+          "extensions": "php,html,txt,js",
+          "threads": 20
+        }
+      },
+      "nikto_vulnerability_scan": {
+        "tool": "nikto",
+        "description": "Web vulnerability scanning",
+        "arguments": {
+          "host": "example.com",
+          "port": 443,
+          "ssl": true
+        }
+      },
+      "wafw00f_detection": {
+        "tool": "wafw00f",
+        "description": "Web Application Firewall detection",
+        "arguments": {
+          "url": "https://example.com",
+          "verbose": true
+        }
+      }
+    },
+    "enumeration": {
+      "enum4linux_smb": {
+        "tool": "enum4linux",
+        "description": "SMB/NetBIOS enumeration",
+        "arguments": {
+          "target": "192.168.1.10",
+          "all": true,
+          "verbose": true
+        }
+      },
+      "smbmap_shares": {
+        "tool": "smbmap",
+        "description": "SMB share enumeration",
+        "arguments": {
+          "host": "192.168.1.10",
+          "username": "guest",
+          "recursive": true
+        }
+      },
+      "snmpwalk_enum": {
+        "tool": "snmpwalk",
+        "description": "SNMP enumeration",
+        "arguments": {
+          "target": "192.168.1.1",
+          "community": "public",
+          "version": "2c"
+        }
+      },
+      "ldap_search": {
+        "tool": "ldapsearch",
+        "description": "LDAP directory search",
+        "arguments": {
+          "host": "192.168.1.100",
+          "port": 389,
+          "base_dn": "dc=example,dc=com",
+          "filter": "(objectClass=person)"
+        }
+      }
+    },
+    "wireless_security": {
+      "airmon_check": {
+        "tool": "airmon-ng",
+        "description": "Check wireless interfaces",
+        "arguments": {
+          "action": "check"
+        }
+      },
+      "airmon_start": {
+        "tool": "airmon-ng",
+        "description": "Start monitor mode",
+        "arguments": {
+          "action": "start",
+          "interface": "wlan0",
+          "channel": 6
+        }
+      },
+      "airodump_capture": {
+        "tool": "airodump-ng",
+        "description": "Capture wireless traffic",
+        "arguments": {
+          "interface": "wlan0mon",
+          "channel": 6,
+          "output_prefix": "capture",
+          "duration": 60
+        }
+      },
+      "wash_wps_scan": {
+        "tool": "wash",
+        "description": "Scan for WPS-enabled access points",
+        "arguments": {
+          "interface": "wlan0mon",
+          "scan_time": 120
+        }
+      }
+    },
+    "ssl_network": {
+      "sslscan_analysis": {
+        "tool": "sslscan",
+        "description": "SSL/TLS security analysis",
+        "arguments": {
+          "target": "example.com:443",
+          "show_certificate": true
+        }
+      },
+      "curl_http_request": {
+        "tool": "curl",
+        "description": "HTTP request with headers",
+        "arguments": {
+          "url": "https://example.com/api/endpoint",
+          "method": "GET",
+          "headers": "Authorization: Bearer token123; Content-Type: application/json",
+          "verbose": true,
+          "include_headers": true
+        }
+      },
+      "netcat_port_scan": {
+        "tool": "netcat",
+        "description": "Port connectivity test",
+        "arguments": {
+          "host": "example.com",
+          "port": 80,
+          "zero_io": true,
+          "timeout": 5
+        }
+      }
+    },
+    "osint": {
+      "theharvester_emails": {
+        "tool": "theharvester",
+        "description": "Harvest email addresses",
+        "arguments": {
+          "domain": "example.com",
+          "data_source": "google",
+          "limit": 100
+        }
+      },
+      "sublist3r_subdomains": {
+        "tool": "sublist3r",
+        "description": "Subdomain enumeration",
+        "arguments": {
+          "domain": "example.com",
+          "bruteforce": true,
+          "threads": 20,
+          "ports": "80,443"
+        }
+      },
+      "amass_passive": {
+        "tool": "amass",
+        "description": "Passive subdomain enumeration",
+        "arguments": {
+          "command": "enum",
+          "domain": "example.com",
+          "passive": true
+        }
+      },
+      "shodan_search": {
+        "tool": "shodan",
+        "description": "Search Shodan database",
+        "arguments": {
+          "command": "search",
+          "query": "apache country:US",
+          "limit": 50,
+          "format": "json"
+        }
+      },
+      "metagoofil_metadata": {
+        "tool": "metagoofil",
+        "description": "Extract metadata from documents",
+        "arguments": {
+          "domain": "example.com",
+          "filetype": "pdf",
+          "limit": 50,
+          "delay": 5
+        }
+      }
+    }
+  }
+}

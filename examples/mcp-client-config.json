@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kali-tools": {
+      "command": "/usr/local/bin/kali-mcp-server",
+      "args": ["--stdio"],
+      "env": {
+        "RUST_LOG": "info"
+      }
+    }
+  }
+}
